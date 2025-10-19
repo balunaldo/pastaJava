@@ -1,6 +1,8 @@
 import java.util.Scanner;
 
 public class SistemaPagamentos {
+    private static final double VALOR_DIARIA = 100.0; // Valor fixo da diária
+    
     public static void main(String args[]) {
         
         final int QTDFUNCIONARIOS = 2;
@@ -17,8 +19,12 @@ public class SistemaPagamentos {
             listaFuncionarios[i].cpf = entrada.nextLine();
             System.out.println("Nome: ");
             listaFuncionarios[i].nome = entrada.nextLine();
-            System.out.println("Salario:");
-            listaFuncionarios[i].salario = entrada.nextFloat();
+            System.out.println("Dias trabalhados:");
+            listaFuncionarios[i].diasTrabalhados = entrada.nextInt();
+            
+            // Calcular o salário do funcionário
+            listaFuncionarios[i].salario = calculaSalario(listaFuncionarios[i].diasTrabalhados, VALOR_DIARIA);
+            
             entrada.nextLine(); // esvazia o buffer do teclado
         }
 
@@ -29,9 +35,18 @@ public class SistemaPagamentos {
     }
     
     public static void gerarFolhaPagamento(Funcionario[] listaFunc) {
-        // IMPRIMIR TODAS AS INFORMAÇÕES DOS FUNCIONÁRIOS
         System.out.println("\nFolha:");
+        if (listaFunc == null) return;
+        for (Funcionario f : listaFunc) {
+            if (f != null) {
+                f.imprimeInfo();
+            }
+        }
     }
+
+    public static double calculaSalario(int qtdDiasTrabalhados, double valorDiaria){
+        return qtdDiasTrabalhados * valorDiaria;
+    }    
     
     public static double calcularTotalFolha(Funcionario[] listaFunc) {
         // CALCULAR E RETORNAR O TOTAL DA FOLHA DE PAGAMENTO
@@ -44,4 +59,5 @@ public class SistemaPagamentos {
         }
         return total;
     }
+
 }
